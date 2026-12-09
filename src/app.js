@@ -1,10 +1,11 @@
+/* eslint-disable no-console  */
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 
 function copyFile(source, destination) {
-  if(path.resolve(source) === path.resolve(destination)) {
+  if (path.resolve(source) === path.resolve(destination)) {
     return;
   }
 
