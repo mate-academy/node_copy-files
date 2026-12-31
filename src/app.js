@@ -7,7 +7,8 @@ async function copy() {
   const files = process.argv.slice(2);
 
   if (files.length !== 2 || files.some((arg) => arg.startsWith('-'))) {
-    console.error('Потрібно вказати два шляхи без прапорців');
+    // eslint-disable-next-line no-console
+    console.error('Expected exactly two file paths without flags');
 
     return;
   }
@@ -24,7 +25,8 @@ async function copy() {
     const srcStat = await fs.stat(resolvedSrc);
 
     if (!srcStat.isFile()) {
-      console.error('Джерело має бути файлом');
+      // eslint-disable-next-line no-console
+      console.error('Source must be a file');
 
       return;
     }
@@ -33,7 +35,8 @@ async function copy() {
       const destStat = await fs.stat(resolvedDest);
 
       if (destStat.isDirectory()) {
-        console.error('Призначення не може бути директорією');
+        // eslint-disable-next-line no-console
+        console.error('Destination cannot be a directory');
 
         return;
       }
@@ -45,6 +48,7 @@ async function copy() {
 
     await fs.copyFile(resolvedSrc, resolvedDest);
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error(error);
   }
 }
